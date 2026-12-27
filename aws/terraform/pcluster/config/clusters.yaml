@@ -1,0 +1,14 @@
+# Cluster configuration for AWS ParallelCluster
+TestCluster01:
+  region: ${region}
+  rollbackOnFailure: true
+  validationFailureLevel: WARNING
+  suppressValidators:
+    - type:KeyPairValidator
+  configuration: config/cluster_config.yaml
+
+# Cluster configuration for AWS ParallelCluster
+TestCluster02:
+  region: ${region}
+  rollbackOnFailure: false
+  configuration: config/cluster_config.yaml

@@ -1,0 +1,33 @@
+# Cluster configuration for AWS ParallelCluster
+Region: ${region}
+Image:
+ Os: alinux2023
+
+# Configuration of the head node
+HeadNode:
+ InstanceType: t3.large
+ Networking:
+   SubnetId: ${public_subnet}
+ Iam:
+   AdditionalIamPolicies:
+     - Policy: arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+
+# Configuration of the slurm queues and compute resources
+Scheduling:
+ Scheduler: slurm
+ SlurmQueues:
+   - Name: queue1
+     CapacityType: ONDEMAND
+     Networking:
+       SubnetIds:
+         - ${private_subnet}
+     Iam:
+       AdditionalIamPolicies:
+         - Policy: arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+     ComputeResources:
+       - Name: compute
+         InstanceType: t3.large
+         MinCount: 1
+         MaxCount: 2
+ SlurmSettings:
+   QueueUpdateStrategy: TERMINATE
