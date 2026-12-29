@@ -1,0 +1,12 @@
+# Ignore Terraform's local working directory and dependency lock file.
+/.terraform/
+/.terraform.lock.hcl
+
+# Ignore generated Rust source archive.
+/rust-source.zip
+
+# Ignore generated SSH keys
+/key_pair/*
+
+# Keep a placeholder so Git preserves the otherwise empty directory
+!/key_pair/.gitkeep
