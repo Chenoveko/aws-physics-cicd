@@ -26,11 +26,16 @@ terraform {
       source  = "hashicorp/archive"
       version = "2.8.1"
     }
+    # Used to interact with generic HTTP servers
+    http = {
+      source  = "hashicorp/http"
+      version = "3.6.3"
+    }
   }
 
   backend "s3" {
     bucket       = "aws-physics-terraform-state"
-    key          = "ec2/terraform.tfstate"
+    key          = "single_ec2_computation/terraform.tfstate"
     region       = "eu-south-2"
     encrypt      = true
     use_lockfile = true
